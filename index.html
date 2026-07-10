@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A letter, and a place to talk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope">
+      <div class="env-body"></div>
+      <div class="env-flap"></div>
+      <div class="seal" id="seal" title="Open the letter"></div>
+    </div>
+    <div class="env-hint">tap the seal to open</div>
+  </div>
+
+  <div class="letter" id="letter">
+    <div class="letter-eyebrow">Dear <span class="editable-name" contenteditable="true" id="herName" spellcheck="false">Tsaone</span></div>
+    <h1>Some things I've been meaning to say.</h1>
+
+    <p>I met you online, and I wasn't looking for this. But somewhere between the messages and the late night talks, I fell for you. Genuinely, quietly, and more than I planned to.</p>
+
+    <p>I need to be honest about something I'm not proud of🌚, I was jealous, in a quiet way, of your relationship with your girl. Not because I wanted to take anything from you, but because I wished I was the one who got to be that close to you. And every time she hurt you, it hurt me too. Not because I was waiting for a chance, but because you didn't deserve that. You deserve someone who's careful with you.</p>
+
+    <p>I know I've always talked to you about Amantle neh. But I need to tell you the truth about that also 🥲 a lot of the time, bringing her up was me hiding. It was easier to talk about wanting Amantle back than to admit what I actually felt for you. I used her as a kind of cover so I wouldn't have to say any of this out loud. I hope you can understand why I did that, even if it wasn't fair to either of you. but everything I said about her it's true though😑</p>
+
+    <p>And then there's the thing with your friend. I'm the one who asked you to link me up with her yah I know that, but that was to see if you'll agree to that🥲. But when you actually agreed to it, without any hesitation, something in me just sank. I told myself it meant you only ever saw me as a friend 😪that if you felt for me what I feel for you, it would've bothered you to set that up. Maybe I'm wrong. But that's the thought I've been sitting with, and it's been heavier than I let on.</p>
+
+    <p class="soft">If you want us to just be friends, I'll understand. I'd rather have you as a friend than not have you at all. I just didn't want to keep carrying all of this quietly. Aker gape you advise go ira website😂 and I hope this won't ruin our friendhip.🤧</p>
+    <p>Anyways this is what I wanted to say when we met😂, goraa kgang tlabo e hedile aker? (ke lapile ke go bua sekgoa yoh 😭😭✋🤚😂😂)</p>
+
+   
+
+    <div class="signoff">from <span class="editable-name" contenteditable="true" id="myName" spellcheck="false">Abigail😭😭😭</span></div>
+  </div>
+
+  <div class="divider"><div class="line"></div><div class="mark"></div><div class="line"></div></div>
+
+  <div class="talk" id="talk">
+    <div class="talk-head">
+      <h2>you can reply me here is you want to</h2>
+    </div>
+
+    <div class="thread" id="thread">
+      <div class="empty-thread">No messages yet. Say something.</div>
+    </div>
+
+    <div class="composer">
+      <div class="who-toggle">
+        <button id="btnMine" class="active" data-who="mine">I'll respond here</button>
+        <button id="btnHers" data-who="hers">your response😝</button>
+      </div>
+      <textarea id="msgInput" placeholder="Type here..."></textarea>
+      <div class="composer-foot">
+        <button class="send-btn" id="sendBtn" disabled>Send</button>
+      </div>
+    </div>
+    <div class="status-line" id="statusLine">saved privately to this link only</div>
+  </div>
+
+</div>
+
+<script src="shared.js"></script>
+
+</body>
+</html>
