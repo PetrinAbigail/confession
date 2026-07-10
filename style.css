@@ -1,0 +1,328 @@
+elector{
+    property: value;
+}
+  :root{
+    --ink: #1E2438;
+    --ink-deep: #14182A;
+    --paper: white;
+    --paper-shadow: #DCCFA9;
+    --wax: #8B4A3D;
+    --wax-light: #A9604F;
+    --gold: black;
+    --text-main: #000000;
+    --text-soft: #000000;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background: linear-gradient(180deg, var(--ink) 0%, var(--ink) 55vh, #ffffff 55vh, #ffffff 100%);
+    background-image:
+      radial-gradient(ellipse at 20% -10%, rgba(176,141,87,0.10), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(139,74,61,0.10), transparent 45%);
+    font-family:'Literata', serif;
+    color: var(--text-main);
+    min-height:100vh;
+  }
+  .stage{
+    max-width:640px;
+    margin:0 auto;
+    padding: 8vh 20px 10vh;
+  }
+
+  /* ---- Envelope intro ---- */
+  .envelope-wrap{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height: 62vh;
+    perspective: 1200px;
+  }
+  .envelope{
+    width: min(360px, 82vw);
+    aspect-ratio: 3/2;
+    position:relative;
+  }
+  .env-body{
+    position:absolute; inset:0;
+    background: linear-gradient(160deg, #2a2a2a, #111111);
+    border-radius:6px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+  }
+  .env-flap{
+    position:absolute;
+    top:0; left:0; right:0;
+    height:52%;
+    background: linear-gradient(160deg, #222222, #0d0d0d);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 1.1s cubic-bezier(.6,0,.3,1);
+    border-radius: 6px 6px 0 0;
+  }
+  .envelope.open .env-flap{
+    transform: rotateX(180deg);
+  }
+  .seal{
+    position:absolute;
+    top:44%; left:50%;
+    width:52px; height:52px;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #e0e0e0 70%);
+    border-radius:50%;
+    transform: translate(-50%,-50%);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+    display:flex; align-items:center; justify-content:center;
+    z-index:3;
+    cursor:pointer;
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .seal::after{
+    content:"";
+    width:20px; height:20px;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius:50%;
+  }
+  .envelope.open .seal{
+    opacity:0;
+    transform: translate(-50%,-50%) scale(0.6);
+    pointer-events:none;
+  }
+  .env-hint{
+    margin-top:28px;
+    color: #000000;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .envelope.open ~ .env-hint{ opacity:0; }
+
+  /* ---- Letter ---- */
+  .letter{
+    background: var(--paper);
+    background-image: radial-gradient(ellipse at top left, rgba(255,255,255,0.15), transparent 60%);
+    border-radius:3px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,0,0,0.04);
+    padding: 56px 44px 48px;
+    opacity:0;
+    transform: translateY(24px);
+    transition: opacity .9s ease, transform .9s ease;
+    position:relative;
+  }
+  .letter.show{ opacity:1; transform:none; }
+  .letter::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0;
+    width:4px;
+    background: linear-gradient(180deg, var(--wax), var(--gold));
+  }
+  .letter-eyebrow{
+    font-family:'Work Sans', sans-serif;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color: var(--text-soft);
+    margin-bottom:18px;
+  }
+  .letter h1{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size: clamp(28px, 5vw, 38px);
+    margin: 0 0 30px;
+    color: var(--ink);
+    line-height:1.15;
+  }
+  .letter p{
+    font-size:18px;
+    line-height:1.75;
+    margin: 0 0 20px;
+    color: var(--text-main);
+  }
+  .letter p.soft{
+    color: var(--text-soft);
+    font-size:16px;
+  }
+  .signoff{
+    margin-top:36px;
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:20px;
+    color: var(--ink);
+  }
+  .editable-name{
+    border-bottom: 1px dashed var(--gold);
+    cursor:text;
+    padding: 0 2px;
+  }
+  .editable-name:focus{
+    outline:none;
+    background: rgba(176,141,87,0.12);
+  }
+
+  /* Divider */
+  .divider{
+    display:flex; align-items:center; gap:14px;
+    margin: 56px 0 40px;
+    color: rgba(239,228,200,0.5);
+  }
+  .divider .line{ flex:1; height:1px; background: rgba(239,228,200,0.18); }
+  .divider .mark{
+    width:10px; height:10px; border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176,141,87,0.15);
+  }
+
+  /* Conversation  */
+  .talk{
+    opacity:0;
+    transform: translateY(16px);
+    transition: opacity .9s ease .2s, transform .9s ease .2s;
+  }
+  .talk.show{ opacity:1; transform:none; }
+  .talk-head{
+    font-family:'Work Sans', sans-serif;
+    color: rgba(239,228,200,0.92);
+    margin-bottom: 6px;
+  }
+  .talk-head h2{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:24px;
+    margin:0 0 6px;
+    color: #000000;
+  }
+  .talk-head p{
+    font-family:'Work Sans', sans-serif;
+    font-size:13.5px;
+    color: #000000;
+    margin:0 0 24px;
+    line-height:1.5;
+  }
+
+  .thread{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .msg{
+    max-width: 78%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-family:'Literata', serif;
+    font-size:15.5px;
+    line-height:1.55;
+    position:relative;
+    animation: rise .4s ease;
+  }
+  @keyframes rise{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+  .msg .who{
+    display:block;
+    font-family:'Work Sans', sans-serif;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:5px;
+    opacity:0.65;
+  }
+  .msg.mine{
+    align-self:flex-end;
+    background: #EFE4C8;
+    color: var(--text-main);
+    border-bottom-right-radius:4px;
+  }
+  .msg.hers{
+    align-self:flex-start;
+    background: #E8ECF7;
+    color: #1B2A5C;
+    border-bottom-left-radius:4px;
+  }
+  .empty-thread{
+    font-family:'Work Sans', sans-serif;
+    font-size:13.5px;
+    color: rgba(239,228,200,0.45);
+    padding: 18px 0;
+    text-align:center;
+    font-style:italic;
+  }
+
+  .composer{
+    background: rgba(239,228,200,0.06);
+    border: 1px solid rgba(239,228,200,0.14);
+    border-radius:16px;
+    padding: 14px;
+  }
+  .who-toggle{
+    display:flex;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .who-toggle button{
+    font-family:'Work Sans', sans-serif;
+    font-size:12.5px;
+    padding:6px 14px;
+    border-radius:20px;
+    border:1px solid rgba(234, 228, 211, 0.084);
+    background: transparent;
+    color: rgb(0, 0, 0);
+    cursor:pointer;
+    transition: all .2s ease;
+  }
+  .who-toggle button.active{
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #e0e0e0;
+    font-weight:600;
+  }
+  textarea{
+    width:100%;
+    min-height:64px;
+    resize:vertical;
+    background: transparent;
+    border:none;
+    color:#000000;
+    font-family:'Literata', serif;
+    font-size:15.5px;
+    line-height:1.5;
+    padding:6px 4px;
+  }
+  textarea:focus{ outline:none; }
+  textarea::placeholder{ color: black; }
+  .composer-foot{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:6px;
+  }
+  .send-btn{
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    padding:9px 20px;
+    border-radius:20px;
+    border:none;
+    background: linear-gradient(160deg, var(--wax-light), var(--wax));
+    color:#FBF3E2;
+    cursor:pointer;
+    transition: transform .15s ease, opacity .15s ease;
+  }
+  .send-btn:hover{ transform: translateY(-1px); }
+  .send-btn:disabled{ opacity:0.4; cursor:default; transform:none; }
+
+  .status-line{
+    font-family:'Work Sans', sans-serif;
+    font-size:12px;
+    color: black;
+    text-align:center;
+    margin-top:14px;
+  }
+
+  @media (max-width:480px){
+    .letter{ padding: 44px 24px 36px; }
+    .msg{ max-width:88%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .env-flap, .letter, .talk{ transition: none !important; }
+    .msg{ animation: none !important; }
+  } 
